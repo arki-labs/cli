@@ -1,4 +1,4 @@
-Read-only mirror of `@arki/cli` v0.2.0. Source and issues: arki-labs/arki. Docs: https://arki.dev/packages/cli. Published 2026-10-31 with provenance https://www.npmjs.com/package/@arki/cli/v/0.2.0#provenance.
+Read-only mirror of `@arki/cli` v0.2.2. Source and issues: arki-labs/arki. Docs: https://arki.dev/packages/cli. Published 2026-11-26 with provenance https://www.npmjs.com/package/@arki/cli/v/0.2.2#provenance.
 
 # @arki/cli
 
@@ -76,6 +76,18 @@ functions you pass and never exits the process. `run(program)` reads
 `process.argv`, wires stdout, stderr, the terminal and `SIGINT`/`SIGTERM`,
 and exits with the code. `bun run test:runtimes` checks the built `dist/` on
 each runtime.
+
+<!-- runtimes:start -->
+
+| Runtime | Result | Version tested | Date (UTC) |
+| ------- | ------ | -------------- | ---------- |
+| node    | pass   | v22.13.1       | 2026-11-05 |
+| bun     | pass   | 1.4.2          | 2026-11-05 |
+| deno    | pass   | 2.9.8          | 2026-11-05 |
+| browser | n/a    | -              | 2026-11-05 |
+| hermes  | n/a    | -              | 2026-11-05 |
+
+<!-- runtimes:end -->
 
 ## Public imports
 
@@ -269,6 +281,10 @@ The framework's own failures:
 | `cli.input_required`        | 5    | A required value is missing and there is no terminal.    | Pass the flag in `.error.data.flag`.        |
 | `cli.confirmation_required` | 5    | The command needs confirmation and there is no terminal. | Pass `--yes`.                               |
 | `cli.cancelled`             | 130  | `SIGINT` or `SIGTERM` ended the run.                     | Check what it changed, then run it again.   |
+
+## Observability
+
+The process boundary only: a CLI run is the process. It reads the file or stdin you point it at, and failures are logged through `@arki/log`, so it makes no spans or metrics.
 
 ## Limits
 

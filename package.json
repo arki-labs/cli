@@ -1,6 +1,6 @@
 {
   "name": "@arki/cli",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Typed command-line programs from one defineCommand: schema-driven flags, a JSON envelope when piped, text on a TTY, stable exit codes, and help that never loads a handler.",
   "license": "MIT",
   "repository": {
@@ -33,6 +33,7 @@
     "src/**",
     "!src/**/*.test.*",
     "!src/**/*.spec.*",
+    "!src/**/*.test-d.ts",
     "!src/**/__tests__/**",
     "!src/**/__fixtures__/**",
     "docs/**",
@@ -44,9 +45,9 @@
     "package.json"
   ],
   "dependencies": {
-    "@arki/failure": "0.3.0",
-    "@arki/log": "0.4.0",
-    "@arki/schema": "0.3.0"
+    "@arki/failure": "0.4.2",
+    "@arki/log": "0.4.1",
+    "@arki/schema": "0.3.3"
   },
   "publishConfig": {
     "access": "public"
